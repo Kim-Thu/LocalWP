@@ -4,7 +4,7 @@
 `BOOT-022`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -44,8 +44,8 @@ Cài CommunityToolkit.Mvvm cho Desktop để dùng ObservableObject/RelayCommand
 ## Acceptance criteria
 - [x] CommunityToolkit.Mvvm 8.4.2 được pin tập trung, chỉ Desktop tham chiếu.
 - [x] Không tạo giao diện/ViewModel giả.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

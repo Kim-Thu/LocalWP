@@ -4,7 +4,7 @@
 `BOOT-018`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -42,7 +42,7 @@ Cấu hình StyleCop Analyzers thống nhất ở cấp repository bằng Centra
 - [x] Package được đánh dấu `PrivateAssets=all`.
 - [x] Không thay đổi mã runtime, kiến trúc hoặc project references.
 - [x] Không mở rộng ngoài phạm vi.
-- [ ] CI, security scan và format xanh.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

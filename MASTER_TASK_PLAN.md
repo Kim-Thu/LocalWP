@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0022` — `BOOT-022` — Install communitytoolkit.mvvm
+`T0023` — `BOOT-023` — Install serilog
 
 ## Tổng quan
 

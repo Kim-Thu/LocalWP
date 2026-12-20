@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0019` — `BOOT-019` — Configure editorconfig
+`T0020` — `BOOT-020` — Verify analyzer rules
 
 ## Tổng quan
 

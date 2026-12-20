@@ -24,6 +24,24 @@ dotnet format LocalWP.sln --verify-no-changes --no-restore
 - Format check không phát hiện thay đổi cần áp dụng.
 - CI và Security workflow phải xanh trên PR của task.
 
+## Xác minh analyzer (T0020)
+
+Cấu hình đang áp dụng cho toàn solution qua `Directory.Build.props`, `stylecop.json` và `.editorconfig`:
+
+- .NET analyzers: `EnableNETAnalyzers`, `AnalysisLevel` latest-recommended, `AnalysisMode` Recommended.
+- StyleCop Analyzers 1.1.118 qua Central Package Management, `PrivateAssets=all`; `companyName` là `LocalWP` trong `stylecop.json` được đăng ký làm `AdditionalFiles`.
+- `GenerateDocumentationFile` bật để StyleCop kiểm tra XML comment (tránh SA0001).
+- Warnings là errors; không dùng suppression để né cảnh báo.
+
+Rule đã được kiểm chứng bằng CI/CodeQL thật trên PR #21 và PR #27 (build CodeQL báo error, build CI thường có thể xanh):
+
+- SA1633/SA1636: mọi file `.cs` có copyright header đúng format và đúng `companyName`.
+- SA0001: XML comment analysis không bị tắt bởi cấu hình project.
+- SA1600: mọi element, kể cả internal, có XML summary.
+- SA1106: không có empty statement; marker class viết dạng ngoặc, không viết `class X;`.
+
+Kết quả: PR #21 và PR #27 xanh đủ 6 required check (`branch-name`, `repository`, `dotnet`, `docker-config`, `codeql`, `secrets`) trước khi merge.
+
 ## Khi xác minh thất bại
 - Không bỏ qua lỗi hoặc warning.
 - Sửa đúng nguyên nhân trên branch hiện tại.

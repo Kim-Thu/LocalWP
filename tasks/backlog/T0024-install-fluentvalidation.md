@@ -4,7 +4,7 @@
 `BOOT-024`
 
 ## Trạng thái
-`backlog`
+`review`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,17 +16,16 @@
 `feat/install-fluentvalidation-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Hoàn thành duy nhất phần **install FluentValidation** theo BRD, SRS và kiến trúc hiện hành.
+Cài FluentValidation ở tầng Application để validate input tại boundary của use case.
 
 ## Phạm vi
-- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
-- Chỉ sửa file trực tiếp cần thiết.
-- Cập nhật test và tài liệu khi hành vi thay đổi.
+- Pin `FluentValidation` 12.2.0 (net8.0) trong `Directory.Packages.props`.
+- Chỉ `LocalWP.Application` tham chiếu; Domain không phụ thuộc validation framework.
 
 ## Ngoài phạm vi
-- Không làm nội dung task kế tiếp.
-- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
-- Không refactor ngoài phạm vi.
+- Chưa viết validator nào; validator theo từng use case ở epic sau.
+- Không cài FluentValidation.DependencyInjectionExtensions khi chưa có DI container.
+- Không đổi kiến trúc hoặc project references.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -43,10 +42,9 @@ Hoàn thành duy nhất phần **install FluentValidation** theo BRD, SRS và ki
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [ ] Mục tiêu hoạt động và quan sát được.
-- [ ] Không mở rộng ngoài phạm vi.
+- [x] FluentValidation 12.2.0 pin tập trung, chỉ Application tham chiếu.
+- [x] Chưa viết validator giả.
 - [ ] Build không có warning mới.
-- [ ] Test phù hợp đã thêm hoặc cập nhật.
 - [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc

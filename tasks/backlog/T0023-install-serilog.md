@@ -4,7 +4,7 @@
 `BOOT-023`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -45,8 +45,8 @@ Cài Serilog làm logging framework, đúng ranh giới kiến trúc: compositio
 ## Acceptance criteria
 - [x] Serilog 4.4.2 + File sink 8.0.0 pin tập trung, đúng ranh giới project.
 - [x] Chưa cấu hình logger, không lẫn task kế tiếp.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

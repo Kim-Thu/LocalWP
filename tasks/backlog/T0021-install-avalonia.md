@@ -19,7 +19,7 @@
 Cài Avalonia cho project Desktop, pin version tập trung, chưa dựng giao diện.
 
 ## Phạm vi
-- Pin `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` bản ổn định 12.2.2 (hỗ trợ net8.0) trong `Directory.Packages.props`.
+- Pin `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` bản ổn định 11.3.24 (hỗ trợ net8.0; Avalonia 12.x cần compiler Roslyn 4.14 của .NET 10 SDK, CI hiện dùng .NET 8 SDK nên CS9057) trong `Directory.Packages.props`.
 - Tham chiếu package chỉ trong `LocalWP.Desktop`; Domain/Application/Infrastructure không phụ thuộc Avalonia.
 - Desktop chuyển `OutputType` sang `WinExe`, bật compiled bindings mặc định.
 
@@ -43,7 +43,7 @@ Cài Avalonia cho project Desktop, pin version tập trung, chưa dựng giao di
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] Avalonia 12.2.2 được pin tập trung và chỉ Desktop tham chiếu.
+- [x] Avalonia 11.3.24 được pin tập trung và chỉ Desktop tham chiếu.
 - [x] Không tạo giao diện giả, không lẫn task kế tiếp.
 - [ ] Build không có warning mới.
 - [ ] CI, security scan và format xanh.

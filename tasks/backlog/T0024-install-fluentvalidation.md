@@ -4,7 +4,7 @@
 `BOOT-024`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -44,8 +44,8 @@ Cài FluentValidation ở tầng Application để validate input tại boundary
 ## Acceptance criteria
 - [x] FluentValidation 12.2.0 pin tập trung, chỉ Application tham chiếu.
 - [x] Chưa viết validator giả.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0024` — `BOOT-024` — Install fluentvalidation
+`T0025` — `BOOT-025` — Install polly
 
 ## Tổng quan
 

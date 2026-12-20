@@ -4,7 +4,7 @@
 `BOOT-021`
 
 ## Trạng thái
-`backlog`
+`review`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,17 +16,17 @@
 `feat/install-avalonia-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Hoàn thành duy nhất phần **install Avalonia** theo BRD, SRS và kiến trúc hiện hành.
+Cài Avalonia cho project Desktop, pin version tập trung, chưa dựng giao diện.
 
 ## Phạm vi
-- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
-- Chỉ sửa file trực tiếp cần thiết.
-- Cập nhật test và tài liệu khi hành vi thay đổi.
+- Pin `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` bản ổn định 12.2.2 (hỗ trợ net8.0) trong `Directory.Packages.props`.
+- Tham chiếu package chỉ trong `LocalWP.Desktop`; Domain/Application/Infrastructure không phụ thuộc Avalonia.
+- Desktop chuyển `OutputType` sang `WinExe`, bật compiled bindings mặc định.
 
 ## Ngoài phạm vi
-- Không làm nội dung task kế tiếp.
-- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
-- Không refactor ngoài phạm vi.
+- Không tạo App/MainWindow/giao diện; phần đó thuộc T0070 và E03.
+- Không cài CommunityToolkit.Mvvm (T0022) hay package khác.
+- Không đổi kiến trúc hoặc project references.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -43,10 +43,9 @@ Hoàn thành duy nhất phần **install Avalonia** theo BRD, SRS và kiến tr�
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [ ] Mục tiêu hoạt động và quan sát được.
-- [ ] Không mở rộng ngoài phạm vi.
+- [x] Avalonia 12.2.2 được pin tập trung và chỉ Desktop tham chiếu.
+- [x] Không tạo giao diện giả, không lẫn task kế tiếp.
 - [ ] Build không có warning mới.
-- [ ] Test phù hợp đã thêm hoặc cập nhật.
 - [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc

@@ -4,7 +4,7 @@
 `BOOT-020`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -46,8 +46,8 @@ Kiểm chứng bộ analyzer (.NET + StyleCop) đang thực sự bắt lỗi tr�
 - [x] Cấu hình analyzer và rule đã kiểm chứng được ghi trong `docs/BUILD_VERIFICATION.md`.
 - [x] SA1633/SA1636, SA0001, SA1600, SA1106 đã được chứng minh bằng log CI/CodeQL thật.
 - [x] Không mở rộng ngoài phạm vi, không suppression.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

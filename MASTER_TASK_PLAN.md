@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0023` — `BOOT-023` — Install serilog
+`T0024` — `BOOT-024` — Install fluentvalidation
 
 ## Tổng quan
 

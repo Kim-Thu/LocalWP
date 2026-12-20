@@ -4,7 +4,7 @@
 `BOOT-019`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -48,8 +48,8 @@ Cấu hình EditorConfig thống nhất ở cấp repository cho C# và các fil
 - [x] `.editorconfig` tồn tại ở root và áp dụng cho toàn repository.
 - [x] Quy ước indent/line ending/file header rõ ràng và khớp code hiện có.
 - [x] Không mở rộng ngoài phạm vi.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

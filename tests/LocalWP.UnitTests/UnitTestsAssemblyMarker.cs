@@ -4,6 +4,9 @@
 
 namespace LocalWP.UnitTests;
 
+/// <summary>
+/// Marker type used to locate the unit tests assembly.
+/// </summary>
 public static class UnitTestsAssemblyMarker
 {
 }

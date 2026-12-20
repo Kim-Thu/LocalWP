@@ -4,6 +4,9 @@
 
 namespace LocalWP.Infrastructure;
 
+/// <summary>
+/// Marker type used to locate the Infrastructure assembly without coupling to an adapter.
+/// </summary>
 public sealed class InfrastructureAssemblyMarker
 {
 }

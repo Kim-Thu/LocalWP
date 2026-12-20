@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0018` — `BOOT-018` — Configure stylecop
+`T0019` — `BOOT-019` — Configure editorconfig
 
 ## Tổng quan
 

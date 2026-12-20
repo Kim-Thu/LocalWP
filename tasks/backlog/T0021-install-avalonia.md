@@ -4,7 +4,7 @@
 `BOOT-021`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -45,8 +45,8 @@ Cài Avalonia cho project Desktop, pin version tập trung, chưa dựng giao di
 ## Acceptance criteria
 - [x] Avalonia 11.3.24 được pin tập trung và chỉ Desktop tham chiếu.
 - [x] Không tạo giao diện giả, không lẫn task kế tiếp.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

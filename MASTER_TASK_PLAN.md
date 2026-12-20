@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0021` — `BOOT-021` — Install avalonia
+`T0022` — `BOOT-022` — Install communitytoolkit.mvvm
 
 ## Tổng quan
 

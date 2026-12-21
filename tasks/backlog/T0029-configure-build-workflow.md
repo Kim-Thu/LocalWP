@@ -20,8 +20,8 @@ Cấu hình build workflow CI: giữ nguyên tên required check, thêm timeout/
 
 ## Phạm vi
 - Giữ nguyên 4 job/check `branch-name`, `repository`, `dotnet`, `docker-config` và permissions `contents: read`, concurrency cancel-in-progress.
-- Thêm `timeout-minutes` cho từng job, NuGet cache qua setup-dotnet, tách restore/format/build/test thành step riêng, bỏ logic skip khi chưa có solution (solution đã tồn tại).
-- Nâng `actions/setup-dotnet` v4 lên v5.
+- Thêm `timeout-minutes` cho từng job, tách restore/format/build/test thành step riêng, bỏ logic skip khi chưa có solution (solution đã tồn tại).
+- Giữ `actions/setup-dotnet@v4` không cache: v5 + cache làm step format lỗi "Unable to locate dotnet CLI" trên PR #37, đã revert và ghi lại.
 
 ## Ngoài phạm vi
 - Không đổi tên job/check, không sửa ruleset.
@@ -43,7 +43,7 @@ Cấu hình build workflow CI: giữ nguyên tên required check, thêm timeout/
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] Required check names không đổi, workflow có timeout và cache.
+- [x] Required check names không đổi, workflow có timeout.
 - [x] Step build rõ ràng, không còn nhánh skip.
 - [ ] Build không có warning mới.
 - [ ] CI, security scan và format xanh.

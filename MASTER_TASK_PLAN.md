@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0025` — `BOOT-025` — Install polly
+`T0026` — `BOOT-026` — Install docker.dotnet
 
 ## Tổng quan
 

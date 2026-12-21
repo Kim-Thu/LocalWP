@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Docker.DotNet" />
     <PackageReference Include="Polly" />
     <PackageReference Include="Serilog" />
   </ItemGroup>

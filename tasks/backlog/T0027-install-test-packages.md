@@ -4,7 +4,7 @@
 `BOOT-027`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -44,8 +44,8 @@ Cài bộ test package xUnit cho UnitTests và IntegrationTests để `dotnet te
 ## Acceptance criteria
 - [x] Test packages pin tập trung, hai test project nhận diện là test project.
 - [x] Không có test giả.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

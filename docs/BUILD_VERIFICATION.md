@@ -42,6 +42,28 @@ Rule đã được kiểm chứng bằng CI/CodeQL thật trên PR #21 và PR #2
 
 Kết quả: PR #21 và PR #27 xanh đủ 6 required check (`branch-name`, `repository`, `dotnet`, `docker-config`, `codeql`, `secrets`) trước khi merge.
 
+## Kiểm chứng restore package (T0028)
+
+Toàn bộ package pin tập trung trong `Directory.Packages.props` (`ManagePackageVersionsCentrally` + `CentralPackageTransitivePinningEnabled`), không project nào khai version riêng:
+
+| Package | Version | Project dùng |
+| --- | --- | --- |
+| StyleCop.Analyzers | 1.1.118 | Toàn solution (analyzer, PrivateAssets=all) |
+| Avalonia / Desktop / Themes.Fluent / Fonts.Inter | 11.3.24 | Desktop |
+| CommunityToolkit.Mvvm | 8.4.2 | Desktop |
+| Serilog | 4.4.2 | Desktop, Infrastructure |
+| Serilog.Sinks.File | 8.0.0 | Desktop |
+| FluentValidation | 12.2.0 | Application |
+| Docker.DotNet | 3.125.15 | Infrastructure |
+| Polly | 8.9.1 | Infrastructure |
+| Microsoft.NET.Test.Sdk | 18.13.0 | UnitTests, IntegrationTests |
+| xunit / xunit.runner.visualstudio | 2.9.3 / 4.0.2 | UnitTests, IntegrationTests |
+| coverlet.collector | 10.1.1 | UnitTests, IntegrationTests |
+
+Lưu ý tương thích đã kiểm chứng: Avalonia 12.x cần compiler Roslyn 4.14 (.NET 10 SDK) nên không dùng với .NET 8 SDK hiện tại (CS9057 trên PR #29); giữ 11.3.24 cho tới khi có ADR nâng SDK.
+
+Bằng chứng restore: CI job `dotnet` chạy `dotnet restore` + build + test + format trên mọi PR T0021–T0027 và đều xanh trước khi merge.
+
 ## Khi xác minh thất bại
 - Không bỏ qua lỗi hoặc warning.
 - Sửa đúng nguyên nhân trên branch hiện tại.

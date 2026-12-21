@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0027` — `BOOT-027` — Install test packages
+`T0028` — `BOOT-028` — Verify package restore
 
 ## Tổng quan
 

@@ -16,6 +16,7 @@ jobs:
   branch-name:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Validate branch name
         env:
@@ -25,6 +26,7 @@ jobs:
 
   repository:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -74,38 +76,33 @@ jobs:
 
   dotnet:
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: Directory.Packages.props
 
-      - name: Restore, format, build and test when projects exist
-        shell: pwsh
-        run: |
-          $solutionExists = Test-Path LocalWP.sln
-          $projects = Get-ChildItem -Path . -Filter *.csproj -Recurse
+      - name: Restore
+        run: dotnet restore LocalWP.sln
 
-          if (-not $solutionExists) {
-            Write-Host "LocalWP.sln does not exist yet. Skipping .NET validation."
-            exit 0
-          }
+      - name: Verify format
+        run: dotnet format LocalWP.sln --verify-no-changes --no-restore
 
-          if ($projects.Count -eq 0) {
-            Write-Host "The solution exists but has no projects yet. Skipping restore, format, build and test."
-            exit 0
-          }
+      - name: Build
+        run: dotnet build LocalWP.sln --configuration Release --no-restore
 
-          dotnet restore LocalWP.sln
-          dotnet format LocalWP.sln --verify-no-changes --no-restore
-          dotnet build LocalWP.sln --configuration Release --no-restore
-          dotnet test LocalWP.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+      - name: Test
+        run: dotnet test LocalWP.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
 
   docker-config:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5

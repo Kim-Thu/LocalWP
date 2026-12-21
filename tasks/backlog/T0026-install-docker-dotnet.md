@@ -4,7 +4,7 @@
 `BOOT-026`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -44,8 +44,8 @@ Cài Docker.DotNet ở Infrastructure để giao tiếp Docker Engine API qua ad
 ## Acceptance criteria
 - [x] Docker.DotNet 3.125.15 pin tập trung, chỉ Infrastructure tham chiếu.
 - [x] Không có code gọi Docker giả.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

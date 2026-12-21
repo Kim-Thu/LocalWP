@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0026` — `BOOT-026` — Install docker.dotnet
+`T0027` — `BOOT-027` — Install test packages
 
 ## Tổng quan
 

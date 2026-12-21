@@ -4,7 +4,7 @@
 `BOOT-025`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -44,8 +44,8 @@ Cài Polly ở Infrastructure cho retry/timeout/circuit-breaker khi gọi Docker
 ## Acceptance criteria
 - [x] Polly 8.9.1 pin tập trung, chỉ Infrastructure tham chiếu.
 - [x] Chưa tạo pipeline giả.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

@@ -4,7 +4,7 @@
 
 ## Task hiện tại
 
-`T0028` — `BOOT-028` — Verify package restore
+`T0029` — `BOOT-029` — Configure build workflow
 
 ## Tổng quan
 

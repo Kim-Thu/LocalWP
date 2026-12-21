@@ -4,7 +4,7 @@
 `BOOT-029`
 
 ## Trạng thái
-`backlog`
+`review`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,17 +16,17 @@
 `feat/configure-build-workflow-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Hoàn thành duy nhất phần **configure build workflow** theo BRD, SRS và kiến trúc hiện hành.
+Cấu hình build workflow CI: giữ nguyên tên required check, thêm timeout/cache và tách step rõ ràng.
 
 ## Phạm vi
-- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
-- Chỉ sửa file trực tiếp cần thiết.
-- Cập nhật test và tài liệu khi hành vi thay đổi.
+- Giữ nguyên 4 job/check `branch-name`, `repository`, `dotnet`, `docker-config` và permissions `contents: read`, concurrency cancel-in-progress.
+- Thêm `timeout-minutes` cho từng job, NuGet cache qua setup-dotnet, tách restore/format/build/test thành step riêng, bỏ logic skip khi chưa có solution (solution đã tồn tại).
+- Nâng `actions/setup-dotnet` v4 lên v5.
 
 ## Ngoài phạm vi
-- Không làm nội dung task kế tiếp.
-- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
-- Không refactor ngoài phạm vi.
+- Không đổi tên job/check, không sửa ruleset.
+- Không tách test workflow (T0030), không đụng Security workflow (T0031/T0032).
+- Không nới permissions.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -43,10 +43,9 @@ Hoàn thành duy nhất phần **configure build workflow** theo BRD, SRS và ki
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [ ] Mục tiêu hoạt động và quan sát được.
-- [ ] Không mở rộng ngoài phạm vi.
+- [x] Required check names không đổi, workflow có timeout và cache.
+- [x] Step build rõ ràng, không còn nhánh skip.
 - [ ] Build không có warning mới.
-- [ ] Test phù hợp đã thêm hoặc cập nhật.
 - [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc

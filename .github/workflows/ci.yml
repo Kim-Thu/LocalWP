@@ -86,11 +86,11 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Restore
-        run: dotnet restore LocalWP.sln
-
-      - name: Verify format
-        run: dotnet format LocalWP.sln --verify-no-changes --no-restore
+      - name: Restore and verify format
+        shell: pwsh
+        run: |
+          dotnet restore LocalWP.sln
+          dotnet format LocalWP.sln --verify-no-changes --no-restore
 
       - name: Build
         run: dotnet build LocalWP.sln --configuration Release --no-restore

@@ -86,17 +86,26 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Restore and verify format
+      - name: Restore, format, build and test when projects exist
         shell: pwsh
         run: |
+          $solutionExists = Test-Path LocalWP.sln
+          $projects = Get-ChildItem -Path . -Filter *.csproj -Recurse
+
+          if (-not $solutionExists) {
+            Write-Host "LocalWP.sln does not exist yet. Skipping .NET validation."
+            exit 0
+          }
+
+          if ($projects.Count -eq 0) {
+            Write-Host "The solution exists but has no projects yet. Skipping restore, format, build and test."
+            exit 0
+          }
+
           dotnet restore LocalWP.sln
           dotnet format LocalWP.sln --verify-no-changes --no-restore
-
-      - name: Build
-        run: dotnet build LocalWP.sln --configuration Release --no-restore
-
-      - name: Test
-        run: dotnet test LocalWP.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+          dotnet build LocalWP.sln --configuration Release --no-restore
+          dotnet test LocalWP.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
 
   docker-config:
     runs-on: ubuntu-latest

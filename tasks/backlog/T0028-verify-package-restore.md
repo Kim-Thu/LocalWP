@@ -4,7 +4,7 @@
 `BOOT-028`
 
 ## Trạng thái
-`review`
+`done`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -44,8 +44,8 @@ Kiểm chứng toàn bộ package restore được, pin tập trung và đúng r
 ## Acceptance criteria
 - [x] Inventory package đầy đủ và khớp `Directory.Packages.props`.
 - [x] Ghi rõ ràng buộc Avalonia 11.3.24 với .NET 8 SDK.
-- [ ] Build không có warning mới.
-- [ ] CI, security scan và format xanh.
+- [x] Build không có warning mới.
+- [x] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

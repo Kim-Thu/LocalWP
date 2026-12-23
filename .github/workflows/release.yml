@@ -1,0 +1,52 @@
+name: Release
+
+# Khung release hẹp (T0034): chỉ chạy thủ công hoặc khi push tag v*,
+# build + test + publish self-contained, đóng gói artifact.
+# Installer/signing thuộc Phase 8 (LWP-67) và quyết định issue #39.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore, format, build and test
+        shell: pwsh
+        run: |
+          dotnet restore LocalWP.sln
+          dotnet format LocalWP.sln --verify-no-changes --no-restore
+          dotnet build LocalWP.sln --configuration Release --no-restore
+          dotnet test LocalWP.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Publish desktop app
+        shell: pwsh
+        run: |
+          $project = Get-ChildItem -Path src -Filter *.Desktop.csproj -Recurse | Select-Object -First 1
+          if ($null -eq $project) { throw "Desktop project not found under src/." }
+          dotnet publish $project.FullName --configuration Release --runtime win-x64 --self-contained true --output artifacts/publish
+
+      - name: Upload publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LocalWP-${{ github.ref_name }}-win-x64
+          path: artifacts/publish
+          if-no-files-found: error

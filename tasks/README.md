@@ -16,7 +16,7 @@ tasks/
 
 ## Cách chọn task
 
-Không chọn theo tên file tùy ý. Luôn đọc `MASTER_TASK_PLAN.md` và thực hiện đúng `Task tiếp theo bắt buộc`.
+Không chọn theo tên file tùy ý. Luôn đọc `MASTER_TASK_PLAN.md`: từ 2026-12-23 backlog gộp thành 67 khối tính năng (`docs/BLUEPRINT.md`), file task Txxxx là checklist chi tiết của khối chứa nó.
 
 ## Quy tắc tên
 
@@ -33,7 +33,7 @@ Status phải được cập nhật trong file task và bảng trong `MASTER_TAS
 
 ## Quy tắc thực hiện
 
-- Một task = một branch = một PR.
+- Một khối LWP-xx = một branch = một PR; task Txxxx là checklist trong khối, không làm PR riêng từng task.
 - Mỗi file task phải nêu dependency, branch type, phạm vi, ngoài phạm vi, yêu cầu code, bảo mật, acceptance criteria và lệnh kiểm tra.
 - Agent không được làm task `blocked`.
 - Khi task bị kẹt, giữ status và ghi nguyên nhân; không nhảy sang task sau nếu master plan chưa thay đổi.

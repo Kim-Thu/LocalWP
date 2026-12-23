@@ -4,7 +4,7 @@
 `BOOT-020`
 
 ## Trạng thái
-`done`
+`backlog`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,17 +16,17 @@
 `feat/verify-analyzer-rules-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Kiểm chứng bộ analyzer (.NET + StyleCop) đang thực sự bắt lỗi trên toàn solution và ghi lại bằng chứng.
+Hoàn thành duy nhất phần **verify analyzer rules** theo BRD, SRS và kiến trúc hiện hành.
 
 ## Phạm vi
-- Ghi cấu hình analyzer hiện hành và rule đã kiểm chứng vào `docs/BUILD_VERIFICATION.md`.
-- Bằng chứng lấy từ CI/CodeQL thật của PR #21 và PR #27.
-- Chỉ sửa cơ học nếu còn vi phạm; không đổi logic runtime.
+- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
+- Chỉ sửa file trực tiếp cần thiết.
+- Cập nhật test và tài liệu khi hành vi thay đổi.
 
 ## Ngoài phạm vi
-- Không thêm analyzer/package mới.
-- Không thêm suppression hoặc tắt rule để né cảnh báo.
-- Không đổi kiến trúc hoặc project references.
+- Không làm nội dung task kế tiếp.
+- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
+- Không refactor ngoài phạm vi.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -43,11 +43,11 @@ Kiểm chứng bộ analyzer (.NET + StyleCop) đang thực sự bắt lỗi tr�
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] Cấu hình analyzer và rule đã kiểm chứng được ghi trong `docs/BUILD_VERIFICATION.md`.
-- [x] SA1633/SA1636, SA0001, SA1600, SA1106 đã được chứng minh bằng log CI/CodeQL thật.
-- [x] Không mở rộng ngoài phạm vi, không suppression.
-- [x] Build không có warning mới.
-- [x] CI, security scan và format xanh.
+- [ ] Mục tiêu hoạt động và quan sát được.
+- [ ] Không mở rộng ngoài phạm vi.
+- [ ] Build không có warning mới.
+- [ ] Test phù hợp đã thêm hoặc cập nhật.
+- [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

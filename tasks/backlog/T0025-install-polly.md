@@ -4,7 +4,7 @@
 `BOOT-025`
 
 ## Trạng thái
-`done`
+`backlog`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,16 +16,17 @@
 `feat/install-polly-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Cài Polly ở Infrastructure cho retry/timeout/circuit-breaker khi gọi Docker/process/network.
+Hoàn thành duy nhất phần **install Polly** theo BRD, SRS và kiến trúc hiện hành.
 
 ## Phạm vi
-- Pin `Polly` 8.9.1 trong `Directory.Packages.props`.
-- Chỉ `LocalWP.Infrastructure` tham chiếu; Domain/Application không phụ thuộc resilience framework.
+- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
+- Chỉ sửa file trực tiếp cần thiết.
+- Cập nhật test và tài liệu khi hành vi thay đổi.
 
 ## Ngoài phạm vi
-- Chưa định nghĩa resilience pipeline nào; pipeline theo từng adapter ở epic sau.
-- Không cài Polly.Extensions khi chưa có DI container.
-- Không đổi kiến trúc hoặc project references.
+- Không làm nội dung task kế tiếp.
+- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
+- Không refactor ngoài phạm vi.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -42,10 +43,11 @@ Cài Polly ở Infrastructure cho retry/timeout/circuit-breaker khi gọi Docker
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] Polly 8.9.1 pin tập trung, chỉ Infrastructure tham chiếu.
-- [x] Chưa tạo pipeline giả.
-- [x] Build không có warning mới.
-- [x] CI, security scan và format xanh.
+- [ ] Mục tiêu hoạt động và quan sát được.
+- [ ] Không mở rộng ngoài phạm vi.
+- [ ] Build không có warning mới.
+- [ ] Test phù hợp đã thêm hoặc cập nhật.
+- [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

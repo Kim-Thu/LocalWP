@@ -4,7 +4,7 @@
 `BOOT-022`
 
 ## Trạng thái
-`done`
+`backlog`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,16 +16,17 @@
 `feat/install-communitytoolkit-mvvm-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Cài CommunityToolkit.Mvvm cho Desktop để dùng ObservableObject/RelayCommand/source generator ở các epic UI sau.
+Hoàn thành duy nhất phần **install CommunityToolkit.Mvvm** theo BRD, SRS và kiến trúc hiện hành.
 
 ## Phạm vi
-- Pin `CommunityToolkit.Mvvm` 8.4.2 trong `Directory.Packages.props`.
-- Chỉ `LocalWP.Desktop` tham chiếu; Domain/Application/Infrastructure không phụ thuộc MVVM framework.
+- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
+- Chỉ sửa file trực tiếp cần thiết.
+- Cập nhật test và tài liệu khi hành vi thay đổi.
 
 ## Ngoài phạm vi
-- Không tạo ViewModel/View nào; giao diện thuộc E03.
-- Không cài package khác (Serilog là T0023).
-- Không đổi kiến trúc hoặc project references.
+- Không làm nội dung task kế tiếp.
+- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
+- Không refactor ngoài phạm vi.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -42,10 +43,11 @@ Cài CommunityToolkit.Mvvm cho Desktop để dùng ObservableObject/RelayCommand
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] CommunityToolkit.Mvvm 8.4.2 được pin tập trung, chỉ Desktop tham chiếu.
-- [x] Không tạo giao diện/ViewModel giả.
-- [x] Build không có warning mới.
-- [x] CI, security scan và format xanh.
+- [ ] Mục tiêu hoạt động và quan sát được.
+- [ ] Không mở rộng ngoài phạm vi.
+- [ ] Build không có warning mới.
+- [ ] Test phù hợp đã thêm hoặc cập nhật.
+- [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

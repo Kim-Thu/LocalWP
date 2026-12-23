@@ -4,7 +4,7 @@
 `BOOT-027`
 
 ## Trạng thái
-`done`
+`backlog`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,16 +16,17 @@
 `feat/install-test-packages-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Cài bộ test package xUnit cho UnitTests và IntegrationTests để `dotnet test` chạy thật.
+Hoàn thành duy nhất phần **install test packages** theo BRD, SRS và kiến trúc hiện hành.
 
 ## Phạm vi
-- Pin `Microsoft.NET.Test.Sdk` 18.13.0, `xunit` 2.9.3, `xunit.runner.visualstudio` 4.0.2, `coverlet.collector` 10.1.1 trong `Directory.Packages.props`.
-- Cả hai test project tham chiếu, runner/collector `PrivateAssets=all`, bật `IsTestProject`.
+- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
+- Chỉ sửa file trực tiếp cần thiết.
+- Cập nhật test và tài liệu khi hành vi thay đổi.
 
 ## Ngoài phạm vi
-- Chưa viết test case nào; test theo từng tính năng ở epic sau.
-- Không cài FluentAssertions (license thương mại từ v8) hay mocking framework khi chưa cần.
-- Không đổi kiến trúc hoặc project references.
+- Không làm nội dung task kế tiếp.
+- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
+- Không refactor ngoài phạm vi.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -42,10 +43,11 @@ Cài bộ test package xUnit cho UnitTests và IntegrationTests để `dotnet te
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] Test packages pin tập trung, hai test project nhận diện là test project.
-- [x] Không có test giả.
-- [x] Build không có warning mới.
-- [x] CI, security scan và format xanh.
+- [ ] Mục tiêu hoạt động và quan sát được.
+- [ ] Không mở rộng ngoài phạm vi.
+- [ ] Build không có warning mới.
+- [ ] Test phù hợp đã thêm hoặc cập nhật.
+- [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

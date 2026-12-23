@@ -4,12 +4,12 @@
 
 ## Khối hiện tại
 
-`LWP-05` — CI workflows (phần còn lại T0030–T0036)
+`LWP-06` — Tài liệu repo (T0037–T0045)
 
 ## Tổng quan
 
 - Tổng: **67 khối** (gộp từ 1220 task E00–E16, map đủ không sót/trùng), 9 phase.
-- Đã xong: 29/1220 task = LWP-01–LWP-04 xong, LWP-05 dở 1/8.
+- Đã xong: 36/1220 task = LWP-01–LWP-05 xong (Phase 0: 5/10 khối).
 - Chọn khối số nhỏ nhất chưa hoàn thành và có dependency đã merge. Issue GitHub tạo cho từng khối khi bắt đầu khối đó.
 
 
@@ -21,7 +21,7 @@
 | LWP-02 | Build props/packages tập trung, global.json, nullable/usings/warnings-as-errors | T0011–T0016 (6) | done |
 | LWP-03 | Analyzers + StyleCop + EditorConfig + verify rules | T0017–T0020 (4) | done |
 | LWP-04 | Cài package nền (Avalonia, MVVM, Serilog, FluentValidation, Polly, Docker.DotNet, test) + verify restore | T0021–T0028 (8) | done |
-| LWP-05 | CI workflows: build, test, CodeQL, Gitleaks, Dependabot, release, Docker validation, verify pipeline | T0029–T0036 (8) | in-progress |
+| LWP-05 | CI workflows: build, test, CodeQL, Gitleaks, Dependabot, release, Docker validation, verify pipeline | T0029–T0036 (8) | done |
 | LWP-06 | Tài liệu repo: README, metadata, contributing, branch rules, coding standards, kiến trúc, ADR, agent rules, verify docs | T0037–T0045 (9) | backlog |
 | LWP-07 | Docker base structure + compose template + image catalog PHP/MySQL/Nginx + verify compose | T0046–T0051 (6) | backlog |
 | LWP-08 | Cấu trúc thư mục repo (assets/scripts/docs/planning/epics/tasks) + verify | T0052–T0058 (7) | backlog |

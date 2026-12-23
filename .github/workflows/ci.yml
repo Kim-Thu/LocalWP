@@ -107,6 +107,14 @@ jobs:
           dotnet build LocalWP.sln --configuration Release --no-restore
           dotnet test LocalWP.sln --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
 
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: "**/test-results.trx"
+          if-no-files-found: ignore
+
   docker-config:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -116,8 +124,5 @@ jobs:
 
       - name: Validate Docker Compose files
         run: |
-          if [ -f docker/compose.dev.yml ]; then
-            docker compose -f docker/compose.dev.yml config
-          else
-            echo "No Docker Compose validation file exists yet."
-          fi
+          test -f docker/compose.dev.yml
+          docker compose -f docker/compose.dev.yml config

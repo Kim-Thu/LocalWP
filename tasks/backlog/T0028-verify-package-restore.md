@@ -4,7 +4,7 @@
 `BOOT-028`
 
 ## Trạng thái
-`done`
+`backlog`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,16 +16,17 @@
 `feat/verify-package-restore-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Kiểm chứng toàn bộ package restore được, pin tập trung và đúng ranh giới project.
+Hoàn thành duy nhất phần **verify package restore** theo BRD, SRS và kiến trúc hiện hành.
 
 ## Phạm vi
-- Ghi inventory package/version/project vào `docs/BUILD_VERIFICATION.md`.
-- Sửa indent lệch trong `Directory.Packages.props`.
-- Bằng chứng lấy từ CI restore/build/test/format của PR T0021–T0027.
+- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
+- Chỉ sửa file trực tiếp cần thiết.
+- Cập nhật test và tài liệu khi hành vi thay đổi.
 
 ## Ngoài phạm vi
-- Không thêm/nâng package nào.
-- Không đổi kiến trúc hoặc project references.
+- Không làm nội dung task kế tiếp.
+- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
+- Không refactor ngoài phạm vi.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -42,10 +43,11 @@ Kiểm chứng toàn bộ package restore được, pin tập trung và đúng r
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] Inventory package đầy đủ và khớp `Directory.Packages.props`.
-- [x] Ghi rõ ràng buộc Avalonia 11.3.24 với .NET 8 SDK.
-- [x] Build không có warning mới.
-- [x] CI, security scan và format xanh.
+- [ ] Mục tiêu hoạt động và quan sát được.
+- [ ] Không mở rộng ngoài phạm vi.
+- [ ] Build không có warning mới.
+- [ ] Test phù hợp đã thêm hoặc cập nhật.
+- [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash

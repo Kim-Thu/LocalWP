@@ -4,7 +4,7 @@
 `BOOT-019`
 
 ## Trạng thái
-`done`
+`backlog`
 
 ## Epic
 `E00 — Repository Bootstrap and Engineering Foundation`
@@ -16,19 +16,17 @@
 `feat/configure-editorconfig-yyyyMMdd-HHmm`
 
 ## Mục tiêu
-Cấu hình EditorConfig thống nhất ở cấp repository cho C# và các file cấu hình/tài liệu.
+Hoàn thành duy nhất phần **configure EditorConfig** theo BRD, SRS và kiến trúc hiện hành.
 
 ## Phạm vi
-- Thêm `.editorconfig` ở root với `root = true`.
-- Chuẩn hóa charset UTF-8, line ending LF, final newline và trailing whitespace.
-- C# dùng indent 4 spaces, file-scoped namespace, file header khớp `stylecop.json`.
-- JSON/YAML/MSBuild props dùng indent 2 spaces; Markdown giữ trailing whitespace.
+- Thực hiện thay đổi nhỏ nhất đủ đạt mục tiêu.
+- Chỉ sửa file trực tiếp cần thiết.
+- Cập nhật test và tài liệu khi hành vi thay đổi.
 
 ## Ngoài phạm vi
-- Không cấu hình severity chi tiết cho từng StyleCop rule; việc verify analyzer thuộc `T0020`.
-- Không sửa logic runtime; chỉ sửa cơ học nếu format yêu cầu.
-- Không thêm suppression để né cảnh báo.
-- Không đổi kiến trúc, package hoặc project references.
+- Không làm nội dung task kế tiếp.
+- Không đổi kiến trúc hoặc package chính nếu chưa có ADR.
+- Không refactor ngoài phạm vi.
 
 ## Yêu cầu triển khai
 - Tuân thủ `AGENTS.md` và `docs/DEVELOPMENT_RULES.md`.
@@ -45,11 +43,11 @@ Cấu hình EditorConfig thống nhất ở cấp repository cho C# và các fil
 - Chỉ yêu cầu quyền nâng cao cho thao tác bắt buộc.
 
 ## Acceptance criteria
-- [x] `.editorconfig` tồn tại ở root và áp dụng cho toàn repository.
-- [x] Quy ước indent/line ending/file header rõ ràng và khớp code hiện có.
-- [x] Không mở rộng ngoài phạm vi.
-- [x] Build không có warning mới.
-- [x] CI, security scan và format xanh.
+- [ ] Mục tiêu hoạt động và quan sát được.
+- [ ] Không mở rộng ngoài phạm vi.
+- [ ] Build không có warning mới.
+- [ ] Test phù hợp đã thêm hoặc cập nhật.
+- [ ] CI, security scan và format xanh.
 
 ## Kiểm tra bắt buộc
 ```bash
